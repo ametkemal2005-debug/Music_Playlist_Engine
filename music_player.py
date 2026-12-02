@@ -19,3 +19,25 @@ class Singlelinkedlistnode:
     def __init__(self, song, next= None):
         self.song=song
         self.next=next
+
+class Singlelinkedlist:
+    def __init__(self, head= None, tail= None, current=None):
+        self.head=head
+        self.tail=tail
+        self.current=current
+
+    def is_duplicate(self, new_id):
+        curr = self.head
+        while curr is not None:
+            if curr.song.id == new_id:
+                return True
+            curr= curr.next
+        return False
+    
+    def length(self):
+        curr = self.head
+        count = 0
+        while curr is not None:
+            count+=1
+            curr = curr.next
+        return count
