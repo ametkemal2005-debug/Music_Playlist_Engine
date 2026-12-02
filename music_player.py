@@ -14,3 +14,8 @@ class Song:
             self.id= id
         else:
             raise ValueError
+        
+class Singlelinkedlistnode:
+    def __init__(self, song, next= None):
+        self.song=song
+        self.next=next
