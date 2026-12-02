@@ -41,3 +41,22 @@ class Singlelinkedlist:
             count+=1
             curr = curr.next
         return count
+    
+    def current_song(self):
+        if self.current is not None:
+            return self.current.song
+        return None
+
+    def add_song(self, song):
+        node = Singlelinkedlistnode(song)
+        if self.is_duplicate(song.id):
+             return "Duplicate ids are not allowed"
+        if self.head is None:
+            self.head= node
+            self.tail= node
+            self.current= node
+            return
+    
+        self.tail.next= node
+        self.tail=node
+        
