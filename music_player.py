@@ -59,4 +59,16 @@ class Singlelinkedlist:
     
         self.tail.next= node
         self.tail=node
+
+    def search_song(self, title):
+    matches = []
+    curr = self.head
+    target = title.lower()
+
+    while curr is not None:
+        if curr.song.title.lower() == target:
+            matches.append(curr.song)
+        curr = curr.next
+
+    return matches
         
