@@ -409,3 +409,57 @@ class Circularsinglylinkedlist:
             if curr is self.head:
                 break
         return matches
+    def add_song(self, song):
+        if self.is_duplicate(song.id):
+            return False
+
+        node = Circularsinglylinkedlistnode(song)
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
+            node.next = node
+        else:
+            node.next = self.head
+            self.tail.next = node
+            self.tail = node
+        return True
+
+    def insert_song(self, index, song):
+        if self.is_duplicate(song.id):
+            return False
+
+        size = self.length()
+        if index < 0 or index > size:
+            return False
+
+        node = Circularsinglylinkedlistnode(song)
+
+        # Empty playlist
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
+            node.next = node
+            return True
+
+        if index == 0:
+            node.next = self.head
+            self.head = node
+            self.tail.next = self.head
+            return True
+
+        if index == size:
+            node.next = self.head
+            self.tail.next = node
+            self.tail = node
+            return True
+
+        # Insert in the middle
+        curr = self.head
+        for _ in range(index - 1):
+            curr = curr.next
+
+        node.next = curr.next
+        curr.next = node
+        return True
