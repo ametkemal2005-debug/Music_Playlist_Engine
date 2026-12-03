@@ -167,3 +167,12 @@ class Singlelinkedlist:
         node.next = curr.next
         curr.next = node
         return True
+    def total_duration(self):
+        total = 0
+        curr = self.head
+
+        while curr is not None:
+            total += curr.song.duration
+            curr = curr.next
+
+        return total
