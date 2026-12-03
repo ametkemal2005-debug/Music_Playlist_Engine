@@ -516,3 +516,35 @@ class Circularsinglylinkedlist:
             curr = curr.next
             if curr is self.head:
                 break
+    def reverse_playlist(self):
+        if self.head is None or self.head is self.tail:
+            return
+
+        old_head = self.head
+        prev = self.tail
+        curr = self.head
+
+        while True:
+            nxt = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nxt
+            if curr is self.head:
+                break
+
+        self.head = prev
+        self.tail = old_head
+        self.tail.next = self.head
+
+    def total_duration(self):
+        if self.head is None:
+            return 0
+
+        total = 0
+        curr = self.head
+        while True:
+            total += curr.song.duration
+            curr = curr.next
+            if curr is self.head:
+                break
+        return total
