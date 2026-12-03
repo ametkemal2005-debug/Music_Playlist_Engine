@@ -71,4 +71,19 @@ class Singlelinkedlist:
         curr = curr.next
 
     return matches
-        
+
+    def next_song(self):
+        if self.current is None or self.current.next is None :
+            return None
+        self.current = self.current.next
+        return self.current.song
+
+    def display_playlist(self):
+        curr= self.head
+        if self.head is None:
+            print("Empty playlist.")
+            return
+        while curr is not None:
+            print(curr.song)
+            curr=curr.next
+        return
