@@ -176,3 +176,179 @@ class Singlelinkedlist:
             curr = curr.next
 
         return total
+    
+class Doublylinkedlistnode:
+    def __init__(self, song):
+        self.song = song
+        self.next = None
+        self.prev = None
+
+
+class Doublylinkedlist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+
+    def is_duplicate(self, song_id):
+        curr = self.head
+        while curr is not None:
+            if curr.song.id == song_id:
+                return True
+            curr = curr.next
+        return False
+
+    def length(self):
+        count = 0
+        curr = self.head
+        while curr is not None:
+            count += 1
+            curr = curr.next
+        return count
+
+    def add_song(self, song):
+        if self.is_duplicate(song.id):
+            return False
+
+        node = Doublylinkedlistnode(song)
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
+        else:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+        return True
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
+    def search_song(self, title):
+        target = title.lower()
+        matches = []
+        curr = self.head
+        while curr is not None:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
+        return matches
+
+    def next_song(self):
+        if self.current is None or self.current.next is None:
+            return None
+        self.current = self.current.next
+        return self.current.song
+
+    # NEW method for doubly linked list
+    def previous_song(self):
+        if self.current is None or self.current.prev is None:
+            return None
+        self.current = self.current.prev
+        return self.current.song
+
+    def display_playlist(self):
+        if self.head is None:
+            print("Empty playlist.")
+            return
+
+        curr = self.head
+        while curr is not None:
+            print(curr.song)
+            curr = curr.next
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            return None
+
+        curr = self.head
+        while curr is not None and curr.song.id != song_id:
+            curr = curr.next
+
+        if curr is None:
+            return None
+
+        if curr is self.head and curr is self.tail:
+            self.head = None
+            self.tail = None
+        elif curr is self.head:
+            self.head = curr.next
+            self.head.prev = None
+        elif curr is self.tail:
+            self.tail = curr.prev
+            self.tail.next = None
+        else:
+            curr.prev.next = curr.next
+            curr.next.prev = curr.prev
+
+        if self.current is curr:
+            if curr.next is not None:
+                self.current = curr.next
+            elif curr.prev is not None:
+                self.current = curr.prev
+            else:
+                self.current = None
+
+        curr.next = None
+        curr.prev = None
+        return curr.song
+
+    def reverse_playlist(self):
+        if self.head is None or self.head is self.tail:
+            return
+
+        curr = self.head
+        while curr is not None:
+            curr.prev, curr.next = curr.next, curr.prev
+            curr = curr.prev
+
+        self.head, self.tail = self.tail, self.head
+
+    def insert_song(self, index, song):
+        if self.is_duplicate(song.id):
+            return False
+
+        size = self.length()
+        if index < 0 or index > size:
+            return False
+
+        node = Doublylinkedlistnode(song)
+
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
+            return True
+
+        if index == 0:
+            node.next = self.head
+            self.head.prev = node
+            self.head = node
+            return True
+
+        if index == size:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+            return True
+
+        curr = self.head
+        for _ in range(index):
+            curr = curr.next
+
+        prev_node = curr.prev
+        prev_node.next = node
+        node.prev = prev_node
+        node.next = curr
+        curr.prev = node
+        return True
+
+    def total_duration(self):
+        total = 0
+        curr = self.head
+        while curr is not None:
+            total += curr.song.duration
+            curr = curr.next
+        return total
