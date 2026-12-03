@@ -352,3 +352,15 @@ class Doublylinkedlist:
             total += curr.song.duration
             curr = curr.next
         return total
+
+class Circularsinglylinkedlistnode:
+    def __init__(self, song):
+        self.song = song
+        self.next = None
+
+
+class Circularsinglylinkedlist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
