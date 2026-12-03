@@ -499,3 +499,20 @@ class Circularsinglylinkedlist:
 
         curr.next = None
         return curr.song
+    def next_song(self):
+        if self.current is None:
+            return None
+        self.current = self.current.next
+        return self.current.song
+
+    def display_playlist(self):
+        if self.head is None:
+            print("Empty playlist.")
+            return
+
+        curr = self.head
+        while True:
+            print(curr.song)
+            curr = curr.next
+            if curr is self.head:
+                break
