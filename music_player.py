@@ -61,16 +61,16 @@ class Singlelinkedlist:
         self.tail=node
 
     def search_song(self, title):
-    matches = []
-    curr = self.head
-    target = title.lower()
+        matches = []
+        curr = self.head
+        target = title.lower()
 
-    while curr is not None:
-        if curr.song.title.lower() == target:
-            matches.append(curr.song)
-        curr = curr.next
+        while curr is not None:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
 
-    return matches
+        return matches
 
     def next_song(self):
         if self.current is None or self.current.next is None :
@@ -91,45 +91,79 @@ class Singlelinkedlist:
         if self.head is None:
             return None
 
-    prev = None
-    curr = self.head
+        prev = None
+        curr = self.head
 
-    while curr is not None and curr.song.id != song_id:
-        prev = curr
-        curr = curr.next
+        while curr is not None and curr.song.id != song_id:
+            prev = curr
+            curr = curr.next
 
-    if curr is None:
-        return None
+        if curr is None:
+            return None
 
-    if curr is self.head and curr is self.tail:
-        self.head = None
-        self.tail = None
-    elif curr is self.head:
-        self.head = curr.next
-    elif curr is self.tail:
-        prev.next = None
-        self.tail = prev
-    else:
-        prev.next = curr.next
+        if curr is self.head and curr is self.tail:
+            self.head = None
+            self.tail = None
+        elif curr is self.head:
+            self.head = curr.next
+        elif curr is self.tail:
+            prev.next = None
+            self.tail = prev
+        else:
+            prev.next = curr.next
 
-    if self.current is curr:
-        self.current = curr.next if curr.next is not None else self.head
+        if self.current is curr:
+            self.current = curr.next if curr.next is not None else self.head
 
-    curr.next = None
-    return curr.song
-def reverse_playlist(self):
-    if self.head is None or self.head is self.tail:
-        return
+        curr.next = None
+        return curr.song
+    def reverse_playlist(self):
+        if self.head is None or self.head is self.tail:
+            return
 
-    old_head = self.head
-    prev = None
-    curr = self.head
+        old_head = self.head
+        prev = None
+        curr = self.head
 
-    while curr is not None:
-        nxt = curr.next
-        curr.next = prev
-        prev = curr
-        curr = nxt
+        while curr is not None:
+            nxt = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nxt
 
-    self.head = prev
-    self.tail = old_head
+        self.head = prev
+        self.tail = old_head
+    def insert_song(self, index, song):
+        if self.is_duplicate(song.id):
+            return False
+
+        size = self.length()
+        if index < 0 or index > size:
+            return False
+
+        node = Singlelinkedlistnode(song)
+
+    # Empty playlist
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
+            return True
+
+        if index == 0:
+            node.next = self.head
+            self.head = node
+            return True
+
+        if index == size:
+            self.tail.next = node
+            self.tail = node
+            return True
+
+        curr = self.head
+        for _ in range(index - 1):
+            curr = curr.next
+
+        node.next = curr.next
+        curr.next = node
+        return True
