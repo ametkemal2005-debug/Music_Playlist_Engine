@@ -117,3 +117,19 @@ class Singlelinkedlist:
 
     curr.next = None
     return curr.song
+def reverse_playlist(self):
+    if self.head is None or self.head is self.tail:
+        return
+
+    old_head = self.head
+    prev = None
+    curr = self.head
+
+    while curr is not None:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+
+    self.head = prev
+    self.tail = old_head
