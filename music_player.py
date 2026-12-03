@@ -87,3 +87,33 @@ class Singlelinkedlist:
             print(curr.song)
             curr=curr.next
         return
+    def remove_song(self, song_id):
+        if self.head is None:
+            return None
+
+    prev = None
+    curr = self.head
+
+    while curr is not None and curr.song.id != song_id:
+        prev = curr
+        curr = curr.next
+
+    if curr is None:
+        return None
+
+    if curr is self.head and curr is self.tail:
+        self.head = None
+        self.tail = None
+    elif curr is self.head:
+        self.head = curr.next
+    elif curr is self.tail:
+        prev.next = None
+        self.tail = prev
+    else:
+        prev.next = curr.next
+
+    if self.current is curr:
+        self.current = curr.next if curr.next is not None else self.head
+
+    curr.next = None
+    return curr.song
