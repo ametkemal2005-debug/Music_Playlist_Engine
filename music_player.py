@@ -364,3 +364,48 @@ class Circularsinglylinkedlist:
         self.head = None
         self.tail = None
         self.current = None
+    def is_duplicate(self, song_id):
+        if self.head is None:
+            return False
+
+        curr = self.head
+        while True:
+            if curr.song.id == song_id:
+                return True
+            curr = curr.next
+            if curr is self.head:
+                break
+        return False
+
+    def length(self):
+        if self.head is None:
+            return 0
+
+        count = 0
+        curr = self.head
+        while True:
+            count += 1
+            curr = curr.next
+            if curr is self.head:
+                break
+        return count
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
+    def search_song(self, title):
+        matches = []
+        if self.head is None:
+            return matches
+
+        target = title.lower()
+        curr = self.head
+        while True:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
+            if curr is self.head:
+                break
+        return matches
