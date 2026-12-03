@@ -463,3 +463,39 @@ class Circularsinglylinkedlist:
         node.next = curr.next
         curr.next = node
         return True
+    def remove_song(self, song_id):
+        if self.head is None:
+            return None
+
+        prev = self.tail
+        curr = self.head
+        found = False
+
+        while True:
+            if curr.song.id == song_id:
+                found = True
+                break
+            prev = curr
+            curr = curr.next
+            if curr is self.head:
+                break
+
+        if not found:
+            return None
+
+        # Only one node in the circular list
+        if curr is self.head and curr is self.tail:
+            self.head = None
+            self.tail = None
+            self.current = None
+        else:
+            prev.next = curr.next
+            if curr is self.head:
+                self.head = curr.next
+            if curr is self.tail:
+                self.tail = prev
+            if self.current is curr:
+                self.current = curr.next
+
+        curr.next = None
+        return curr.song
