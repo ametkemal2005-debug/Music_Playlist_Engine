@@ -8,12 +8,14 @@ class Song:
         if isinstance(duration, int) and not isinstance(duration, bool) and duration >0:
             self.duration= duration
         else:
-            raise ValueError
+            raise ValueError 
         
         if (isinstance(id, int) or isinstance(id, str)) and not isinstance(id, bool):
             self.id= id
         else:
             raise ValueError
+    def __repr__(self):
+        return f"Song(id={self.id!r}, title={self.title!r}, artist={self.artist!r}, album={self.album!r}, duration={self.duration}s)"
         
 class Singlelinkedlistnode:
     def __init__(self, song, next= None):
