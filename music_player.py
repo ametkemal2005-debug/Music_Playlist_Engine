@@ -48,17 +48,20 @@ class Singlelinkedlist:
         return None
 
     def add_song(self, song):
-        node = Singlelinkedlistnode(song)
         if self.is_duplicate(song.id):
-             return "Duplicate ids are not allowed"
+            print("Duplicate ids are not allowed.")
+            return False
+
+        node = Singlelinkedlistnode(song)
         if self.head is None:
-            self.head= node
-            self.tail= node
-            self.current= node
-            return
-    
-        self.tail.next= node
-        self.tail=node
+            self.head = node
+            self.tail = node
+            self.current = node
+            return True
+
+        self.tail.next = node
+        self.tail = node
+        return True
 
     def search_song(self, title):
         matches = []
@@ -73,7 +76,11 @@ class Singlelinkedlist:
         return matches
 
     def next_song(self):
-        if self.current is None or self.current.next is None :
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.next is None:
+            print("End of playlist reached.")
             return None
         self.current = self.current.next
         return self.current.song
@@ -100,6 +107,7 @@ class Singlelinkedlist:
             curr = curr.next
 
         if curr is None:
+            print("song id not found")
             return None
 
         if curr is self.head and curr is self.tail:
@@ -140,7 +148,8 @@ class Singlelinkedlist:
 
         size = self.length()
         if index < 0 or index > size:
-            return False
+           print ("Invalid position")
+           return False
 
         node = Singlelinkedlistnode(song)
 
@@ -238,14 +247,21 @@ class Doublylinkedlist:
         return matches
 
     def next_song(self):
-        if self.current is None or self.current.next is None:
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.next is None:
+            print("End of playlist reached.")
             return None
         self.current = self.current.next
         return self.current.song
-
-    # NEW method for doubly linked list
+    
     def previous_song(self):
-        if self.current is None or self.current.prev is None:
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.prev is None:
+            print("Start of playlist reached.")
             return None
         self.current = self.current.prev
         return self.current.song
@@ -270,6 +286,7 @@ class Doublylinkedlist:
             curr = curr.next
 
         if curr is None:
+            print("song id not found")
             return None
 
         if curr is self.head and curr is self.tail:
@@ -314,6 +331,7 @@ class Doublylinkedlist:
 
         size = self.length()
         if index < 0 or index > size:
+            print ("Invalid position")
             return False
 
         node = Doublylinkedlistnode(song)
@@ -433,6 +451,7 @@ class Circularsinglylinkedlist:
 
         size = self.length()
         if index < 0 or index > size:
+            print ("Invalid position")
             return False
 
         node = Circularsinglylinkedlistnode(song)
@@ -484,6 +503,7 @@ class Circularsinglylinkedlist:
                 break
 
         if not found:
+            print("Song ID not found.")
             return None
 
         # Only one node in the circular list
