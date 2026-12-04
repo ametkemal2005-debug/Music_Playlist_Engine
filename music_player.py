@@ -89,6 +89,7 @@ class Singlelinkedlist:
         return
     def remove_song(self, song_id):
         if self.head is None:
+            print("Playlist is empty.")
             return None
 
         prev = None
@@ -113,7 +114,7 @@ class Singlelinkedlist:
             prev.next = curr.next
 
         if self.current is curr:
-            self.current = curr.next if curr.next is not None else self.head
+            self.current = curr.next if curr.next is not None else prev
 
         curr.next = None
         return curr.song
@@ -261,6 +262,7 @@ class Doublylinkedlist:
 
     def remove_song(self, song_id):
         if self.head is None:
+            print("Playlist is empty.")
             return None
 
         curr = self.head
@@ -465,6 +467,7 @@ class Circularsinglylinkedlist:
         return True
     def remove_song(self, song_id):
         if self.head is None:
+            print("Playlist is empty.")
             return None
 
         prev = self.tail
