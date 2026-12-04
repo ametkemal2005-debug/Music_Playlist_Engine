@@ -7,6 +7,7 @@ A Python playlist engine implementing linked-list data structures (`Singlelinked
 - `music_playlist_demo.py` – Demonstrates playlist operations.
 - `test_playlist.py` – Contains automated tests.
 - `README.md` – Project documentation.
+- `Music_Playlist_Engine_Report.pdf` - Project report.
 
 ## Features
 - Add and insert songs (preventing duplicate `song.id` values and validating insert indices)
